@@ -8,6 +8,21 @@ const title = "Praditya Rizky Permana — Full-Stack Web Developer";
 const description =
   "Portofolio Praditya Rizky Permana, FullStack Web Developer. Membangun sistem operasional end-to-end: POS coffee shop, inventory grosir dan sparepart, serta ERP distributor dengan Laravel, Vue, dan MySQL.";
 
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Praditya Rizky Permana",
+  url: siteUrl,
+  jobTitle: "FullStack Web Developer",
+  description,
+  email: "mailto:adttmn@gmail.com",
+  sameAs: ["https://github.com/adttmn"],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Universitas Bina Sarana Informatika",
+  },
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
@@ -43,8 +58,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" data-lang="id" suppressHydrationWarning>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
         <meta
           name="theme-color"
           media="(prefers-color-scheme: light)"
