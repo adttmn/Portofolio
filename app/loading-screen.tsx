@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import ShinyText from "../components/ShinyText";
-import DotGrid from "../components/DotGrid";
+import ShinyText from "../components/ShinyText/ShinyText";
+import DotGrid from "../components/DotGrid/DotGrid";
 
 const MIN_VISIBLE_MS = 1500;
 const EXIT_MS = 400;

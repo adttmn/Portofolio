@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
-import SpotlightCard from "../components/SpotlightCard";
-import GlareHover from "../components/GlareHover";
+import SpotlightCard from "../components/SpotlightCard/SpotlightCard";
+import GlareHover from "../components/GlareHover/GlareHover";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
