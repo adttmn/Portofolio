@@ -116,6 +116,7 @@ const copy = {
 };
 
 const navIds = ["home", "about", "projects", "contact"] as const;
+const FULL_NAME = "Praditya Rizky Permana";
 
 const projects = [
   { number: "01", image: "/Coffeeshop.png", stack: ["Laravel", "Vue 3", "MySQL", "Tailwind CSS"] },
@@ -131,6 +132,7 @@ export default function Page() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isPhone, setIsPhone] = useState(false);
+  const [typedName, setTypedName] = useState(FULL_NAME);
   const [expandedProject, setExpandedProject] = useState<number | null>(0);
   const [lang, setLang] = useState<Lang>("id");
   const lenisRef = useRef<Lenis | null>(null);
@@ -154,6 +156,36 @@ export default function Page() {
     window.localStorage.setItem("portfolio-lang", lang);
     document.documentElement.lang = lang;
   }, [lang, mounted]);
+
+  useEffect(() => {
+    if (!mounted || reduceMotion) return;
+    let cancelled = false;
+    let timer = 0;
+    let index = FULL_NAME.length;
+    let deleting = true;
+    const tick = () => {
+      if (cancelled) return;
+      setTypedName(FULL_NAME.slice(0, index));
+      let delay = 70;
+      if (deleting) {
+        if (index === 0) {
+          deleting = false;
+          delay = 600;
+        } else index -= 1;
+      } else if (index === FULL_NAME.length) {
+        deleting = true;
+        delay = 1800;
+      } else {
+        index += 1;
+      }
+      timer = window.setTimeout(tick, delay);
+    };
+    timer = window.setTimeout(tick, 2200);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [mounted, reduceMotion]);
 
   function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
     const next = isDark ? "light" : "dark";
@@ -374,7 +406,10 @@ export default function Page() {
             <div className="hero-copy">
               <h1>
                 <span className="hero-hello">{t.hello}</span>
-                <span className="hero-type-main">Praditya Rizky Permana</span>
+                <span className="hero-type-main">
+                  {typedName}
+                  {!reduceMotion && <span className="typing-caret" aria-hidden="true" />}
+                </span>
               </h1>
               <p className="hero-subhead">{t.role}</p>
               <p className="hero-description">{t.heroDescription}</p>
