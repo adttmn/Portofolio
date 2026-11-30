@@ -92,10 +92,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 @keyframes mobile-menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 ::view-transition { pointer-events: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2; clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%)); will-change: clip-path; animation: theme-reveal 1.1s cubic-bezier(.4,0,.2,1) forwards; }
+html.theme-transitioning::view-transition-old(root) { z-index: 1; animation: theme-wipe-out .85s cubic-bezier(.4,0,.2,1) both; }
+html.theme-transitioning::view-transition-new(root) { z-index: 2; clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%)); will-change: clip-path; animation: theme-reveal .85s cubic-bezier(.4,0,.2,1) both, theme-edge-soften .3s ease-out both; }
 .theme-transitioning *, .theme-transitioning *::before, .theme-transitioning *::after { transition: none !important; }
-@keyframes theme-reveal { to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); } }
+@keyframes theme-reveal { to { clip-path: circle(var(--vt-radius, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%)); } }
+@keyframes theme-edge-soften { from { opacity: .7; } to { opacity: 1; } }
+@keyframes theme-wipe-out { to { transform: scale(.99); } }
 html.lang-transitioning::view-transition-old(root) { z-index: 1; animation: lang-fade-out .3s ease both; }
 html.lang-transitioning::view-transition-new(root) { z-index: 2; clip-path: none; will-change: auto; animation: lang-fade-in .3s ease both; }
 @keyframes lang-fade-out { to { opacity: 0; } }

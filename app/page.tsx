@@ -136,6 +136,7 @@ export default function Page() {
   const [expandedProject, setExpandedProject] = useState<number | null>(0);
   const [lang, setLang] = useState<Lang>("id");
   const lenisRef = useRef<Lenis | null>(null);
+  const lanyardMovingRef = useRef(false);
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = mounted && resolvedTheme === "dark";
   const t = copy[lang];
@@ -194,27 +195,33 @@ export default function Page() {
     ).matches;
     const supportsViewTransition =
       "startViewTransition" in document;
-    if (!supportsViewTransition || prefersReducedMotion) {
+    // A view transition freezes the live DOM (WebGL included) and shows a snapshot.
+    // While the card is swinging, use plain CSS transitions so the drag keeps running.
+    if (!supportsViewTransition || prefersReducedMotion || lanyardMovingRef.current) {
       setTheme(next);
       return;
     }
     const rect = event.currentTarget.getBoundingClientRect();
-    document.documentElement.style.setProperty(
-      "--vt-x",
-      `${rect.left + rect.width / 2}px`,
-    );
-    document.documentElement.style.setProperty(
-      "--vt-y",
-      `${rect.top + rect.height / 2}px`,
-    );
-    document.documentElement.classList.add("theme-transitioning");
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    // Reach the farthest viewport corner exactly, so the full easing curve is visible.
+    const radius =
+      Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      ) + 4;
+    const root = document.documentElement;
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+    root.style.setProperty("--vt-radius", `${radius}px`);
+    root.classList.add("theme-transitioning");
     const transition = document.startViewTransition(() => {
-      document.documentElement.classList.toggle("dark", next === "dark");
-      document.documentElement.style.colorScheme = next;
+      root.classList.toggle("dark", next === "dark");
+      root.style.colorScheme = next;
       flushSync(() => setTheme(next));
     });
     transition.finished.finally(() => {
-      document.documentElement.classList.remove("theme-transitioning");
+      root.classList.remove("theme-transitioning");
     });
   }
 
@@ -454,6 +461,9 @@ export default function Page() {
                   metal="silver"
                   breeze={0}
                   intro
+                  onMotionChange={(moving) => {
+                    lanyardMovingRef.current = moving;
+                  }}
                 />
               </div>
               <span className="sr-only">{t.lanyardAlt}</span>

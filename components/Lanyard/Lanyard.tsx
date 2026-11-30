@@ -39,6 +39,7 @@ export interface LanyardProps {
   breeze?: number;
   interactive?: boolean;
   intro?: boolean;
+  onMotionChange?: (moving: boolean) => void;
   className?: string;
   style?: CSSProperties;
 }
@@ -888,12 +889,15 @@ const Lanyard = ({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  onMotionChange,
   className = '',
   style
 }: LanyardProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<Settings | null>(null);
   const applyRef = useRef<(() => void) | null>(null);
+  const motionRef = useRef(onMotionChange);
+  motionRef.current = onMotionChange;
 
   settingsRef.current = {
     frontImage,
@@ -1040,6 +1044,7 @@ const Lanyard = ({
     let raf = 0;
     let last = performance.now();
     let time = 0;
+    let wasResting = false;
     let visible = true;
     let alive = true;
     let placed = false;
@@ -1309,6 +1314,10 @@ const Lanyard = ({
       }
       render();
       const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
+      if (resting !== wasResting) {
+        wasResting = resting;
+        motionRef.current?.(!resting);
+      }
       if (visible && !resting) raf = requestAnimationFrame(tick);
     };
 
@@ -1436,6 +1445,7 @@ const Lanyard = ({
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      motionRef.current?.(false);
       applyRef.current = null;
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
