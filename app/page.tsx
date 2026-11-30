@@ -23,6 +23,8 @@ import {
   X,
   Moon,
   Sun,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -133,16 +135,23 @@ export default function Page() {
   const [isMobile, setIsMobile] = useState(false);
   const [isPhone, setIsPhone] = useState(false);
   const [typedName, setTypedName] = useState(FULL_NAME);
-  const [expandedProject, setExpandedProject] = useState<number | null>(0);
+  const [expandedProject, setExpandedProject] = useState<number | null>(null);
+  const [projectVtActive, setProjectVtActive] = useState(false);
   const [lang, setLang] = useState<Lang>("id");
   const lenisRef = useRef<Lenis | null>(null);
   const lanyardMovingRef = useRef(false);
+  const projectVtIdRef = useRef(0);
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = mounted && resolvedTheme === "dark";
   const t = copy[lang];
 
   useEffect(() => {
     setMounted(true);
+    // CSS card intro animations would replay after the view transition ends.
+    // Disable them for good where the morph handles the animation instead.
+    if ("startViewTransition" in document) {
+      document.documentElement.classList.add("vt-cards");
+    }
     setReduceMotion(
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
@@ -239,6 +248,31 @@ export default function Page() {
     });
     transition.finished.finally(() => {
       document.documentElement.classList.remove("lang-transitioning");
+    });
+  }
+
+  function toggleProject(index: number | null) {
+    const next = expandedProject === index ? null : index;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (!("startViewTransition" in document) || prefersReducedMotion) {
+      setExpandedProject(next);
+      return;
+    }
+    const root = document.documentElement;
+    const id = ++projectVtIdRef.current;
+    root.classList.add("project-transitioning");
+    // Name the cards only for this transition so the theme wipe isn't affected.
+    flushSync(() => setProjectVtActive(true));
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setExpandedProject(next));
+    });
+    transition.finished.finally(() => {
+      // A newer click cancels the previous transition; don't clear its state.
+      if (id !== projectVtIdRef.current) return;
+      root.classList.remove("project-transitioning");
+      setProjectVtActive(false);
     });
   }
 
@@ -518,7 +552,21 @@ export default function Page() {
                   <SpotlightCard
                     key={project.number}
                     className="project-card featured"
+                    role="button"
+                    tabIndex={0}
                     aria-expanded={true}
+                    onClick={() => toggleProject(null)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        toggleProject(null);
+                      }
+                    }}
+                    style={{
+                      viewTransitionName: projectVtActive
+                        ? `project-${project.number}`
+                        : undefined,
+                    }}
                     theme={isDark ? "dark" : "light"}
                     spotlightColor={isDark ? "#ffffff" : "#2563eb"}
                     intensity={0.12}
@@ -545,7 +593,10 @@ export default function Page() {
                       <div className="project-info">
                         <div className="project-topline">
                           <span className="project-category">{t.projects[index].category}</span>
-                          <span className="project-number">{project.number}</span>
+                          <span className="project-topright">
+                            <span className="project-number">{project.number}</span>
+                            <ChevronUp size={15} className="project-chevron" aria-hidden="true" />
+                          </span>
                         </div>
                         <h3>{t.projects[index].name}</h3>
                         <p>{t.projects[index].description}</p>
@@ -565,12 +616,17 @@ export default function Page() {
                     role="button"
                     tabIndex={0}
                     aria-expanded={false}
-                    onClick={() => setExpandedProject(expandedProject === index ? null : index)}
+                    onClick={() => toggleProject(index)}
                     onKeyDown={(event) => {
                       if (event.key === "Enter" || event.key === " ") {
                         event.preventDefault();
-                        setExpandedProject(expandedProject === index ? null : index);
+                        toggleProject(index);
                       }
+                    }}
+                    style={{
+                      viewTransitionName: projectVtActive
+                        ? `project-${project.number}`
+                        : undefined,
                     }}
                   >
                     <div className="compact-image">
@@ -584,8 +640,11 @@ export default function Page() {
                     <div className="compact-info">
                       <div className="project-topline">
                         <span className="project-category">{t.projects[index].category}</span>
-                        <small className="compact-status">{t.projects[index].status}</small>
-                        <span className="project-number">{project.number}</span>
+                        <span className="project-topright">
+                          <small className="compact-status">{t.projects[index].status}</small>
+                          <span className="project-number">{project.number}</span>
+                          <ChevronDown size={15} className="project-chevron" aria-hidden="true" />
+                        </span>
                       </div>
                       <h3>{t.projects[index].name}</h3>
                       <p>{t.projects[index].description}</p>
