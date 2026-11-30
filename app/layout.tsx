@@ -3,10 +3,37 @@ import { ThemeProvider } from "./theme-provider";
 import { LoadingScreen } from "./loading-screen";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://adttmn.pages.dev";
+const title = "Praditya Rizky Permana — Full-Stack Web Developer";
+const description =
+  "Portofolio Praditya Rizky Permana, FullStack Web Developer. Membangun sistem operasional end-to-end: POS coffee shop, inventory grosir dan sparepart, serta ERP distributor dengan Laravel, Vue, dan MySQL.";
+
 export const metadata: Metadata = {
-  title: "Praditya Rizky Permana — Full-Stack Web Developer",
-  description:
-    "Praditya Rizky Permana — Full-Stack Web Developer building digital solutions that solve real problems.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "/",
+    siteName: "Praditya Rizky Permana",
+    title,
+    description,
+    images: [
+      {
+        url: "/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "Praditya Rizky Permana — FullStack Web Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og-image.webp"],
+  },
 };
 
 export default function RootLayout({

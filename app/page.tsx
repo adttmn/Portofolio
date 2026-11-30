@@ -68,10 +68,10 @@ const copy = {
     footerTagline: "Sistem operasional yang rapi, dari ide sampai dipakai tim.",
     backToTop: "Ke atas",
     projects: [
-      { name: "POS Coffee Shop", category: "Point of Sale", description: "Mempercepat pencatatan pesanan kasir dan rekap penjualan harian kedai kopi secara real-time, lengkap dengan manajemen menu dan laporan keuangan otomatis.", status: "-" },
-      { name: "Management Inventory Grosir & POS", category: "Grosir & Retail", description: "Mengintegrasikan transaksi kasir grosir dengan kontrol mutasi stok dan pembelian barang sehingga selisih pencatatan gudang dapat diminimalkan.", status: "-" },
-      { name: "Inventory Stok Sparepart", category: "Manajemen Inventaris", description: "Mempermudah pelacakan ribuan SKU suku cadang, riwayat barang masuk-keluar, serta pemantauan stok menipis untuk operasional toko harian.", status: "-" },
-      { name: "Sistem ERP Distributor", category: "Manajemen Bisnis", description: "Menyatukan alur pengadaan barang, inventaris gudang, penjualan tunai, hingga pengiriman distributor dalam satu platform terpusat.", status: "-" },
+      { name: "POS Coffee Shop", category: "Point of Sale", description: "Mempercepat pencatatan pesanan kasir dan rekap penjualan harian kedai kopi secara real-time, lengkap dengan manajemen menu dan laporan keuangan otomatis.", status: "Selesai" },
+      { name: "Management Inventory Grosir & POS", category: "Grosir & Retail", description: "Mengintegrasikan transaksi kasir grosir dengan kontrol mutasi stok dan pembelian barang sehingga selisih pencatatan gudang dapat diminimalkan.", status: "Selesai" },
+      { name: "Inventory Stok Sparepart", category: "Manajemen Inventaris", description: "Mempermudah pelacakan ribuan SKU suku cadang, riwayat barang masuk-keluar, serta pemantauan stok menipis untuk operasional toko harian.", status: "Selesai" },
+      { name: "Sistem ERP Distributor", category: "Manajemen Bisnis", description: "Menyatukan alur pengadaan barang, inventaris gudang, penjualan tunai, hingga pengiriman distributor dalam satu platform terpusat.", status: "Selesai" },
     ],
   },
   en: {
@@ -109,10 +109,10 @@ const copy = {
     footerTagline: "Practical systems, from idea to everyday use.",
     backToTop: "Back to top",
     projects: [
-      { name: "Coffee Shop POS", category: "Point of Sale", description: "Speeds up daily coffee shop order processing and real-time sales tracking, complete with menu management and automated financial reports.", status: "-" },
-      { name: "Wholesale Inventory", category: "Inventory & POS", description: "Integrates wholesale cashier transactions with stock movement and purchasing controls to minimize warehouse inventory discrepancies.", status: "-" },
-      { name: "Sparepart Inventory", category: "Inventory Management", description: "Simplifies tracking thousands of spare part SKUs, inbound-outbound stock history, and low-stock monitoring for daily store operations.", status: "-" },
-      { name: "Distributor ERP", category: "Business Management", description: "Unifies procurement, warehouse inventory, cash sales, and distributor delivery workflows into a single centralized platform.", status: "-" },
+      { name: "Coffee Shop POS", category: "Point of Sale", description: "Speeds up daily coffee shop order processing and real-time sales tracking, complete with menu management and automated financial reports.", status: "Completed" },
+      { name: "Wholesale Inventory", category: "Inventory & POS", description: "Integrates wholesale cashier transactions with stock movement and purchasing controls to minimize warehouse inventory discrepancies.", status: "Completed" },
+      { name: "Sparepart Inventory", category: "Inventory Management", description: "Simplifies tracking thousands of spare part SKUs, inbound-outbound stock history, and low-stock monitoring for daily store operations.", status: "Completed" },
+      { name: "Distributor ERP", category: "Business Management", description: "Unifies procurement, warehouse inventory, cash sales, and distributor delivery workflows into a single centralized platform.", status: "Completed" },
     ],
   },
 };
@@ -121,10 +121,10 @@ const navIds = ["home", "about", "projects", "contact"] as const;
 const FULL_NAME = "Praditya Rizky Permana";
 
 const projects = [
-  { number: "01", image: "/Coffeeshop.png", stack: ["Laravel", "Vue 3", "MySQL", "Tailwind CSS"] },
-  { number: "02", image: "/Grosir.png", stack: ["Laravel", "Vue 3", "MySQL"] },
-  { number: "03", image: "/Sparepart.png", stack: ["Laravel", "Vue 3", "MySQL"] },
-  { number: "04", image: "/Distributor.png", stack: ["Laravel", "Inertia.js", "Vue 3", "MySQL"] },
+  { number: "01", image: "/Coffeeshop.webp", stack: ["Laravel", "Vue 3", "MySQL", "Tailwind CSS"] },
+  { number: "02", image: "/Grosir.webp", stack: ["Laravel", "Vue 3", "MySQL"] },
+  { number: "03", image: "/Sparepart.webp", stack: ["Laravel", "Vue 3", "MySQL"] },
+  { number: "04", image: "/Distributor.webp", stack: ["Laravel", "Inertia.js", "Vue 3", "MySQL"] },
 ];
 
 export default function Page() {
@@ -476,7 +476,7 @@ export default function Page() {
               <div className="lanyard">
                 <div className="lanyard-fallback" aria-hidden="true">
                   <Image
-                    src="/praditya.jpg"
+                    src="/praditya.webp"
                     alt=""
                     width={240}
                     height={290}
@@ -484,9 +484,9 @@ export default function Page() {
                   />
                 </div>
                 <Lanyard
-                  frontImage="/praditya.jpg"
-                  backImage="/lanyard-back.jpg"
-                  strapImage="/lanyard-strap.jpg"
+                  frontImage="/praditya.webp"
+                  backImage="/lanyard-back.webp"
+                  strapImage="/lanyard-strap.webp"
                   size={isPhone ? 0.24 : isMobile ? 0.6 : 0.38}
                   strapLength={isMobile ? 3 : 1}
                   anchor="center"
@@ -510,7 +510,7 @@ export default function Page() {
           <div className="container about-layout">
             <figure className="about-photo-panel reveal">
               <Image
-                src="/praditya.jpg"
+                src="/praditya.webp"
                 alt={t.portraitAlt}
                 width={240}
                 height={300}
