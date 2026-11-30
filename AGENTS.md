@@ -31,8 +31,8 @@
 - `lucide-react` is pinned to **0.468.0** on purpose: v1 kept the brand icons used here. Upgrading changes/removes them.
 - `next build` rewrites `tsconfig.json` `include` (adds `.next/dev/types/**/*.ts`); don't fight it.
 - Footer is two rows: brand + tagline and the four nav links on top, then credit/copyright and a "Back to top" button below; all text is bilingual via `t.footerTagline` / `t.backToTop`.
-- Contact is a two-column dark card: title/body left, two labeled `.contact-link` cards right (Email + GitHub only; LinkedIn was removed). Links are still placeholders: `hello@yourdomain.com`, `https://github.com/`. The four project screenshots are real.
-- Content still uses placeholder links: `hello@yourdomain.com`, `https://github.com/` — no live/repo URLs. The earlier services band (`.services-band`) and LinkedIn link were removed at the user's request.
+- Contact is a two-column dark card: title/body left, two labeled `.contact-link` cards right (Email + GitHub only; LinkedIn was removed). Email is `mailto:adttmn@gmail.com` (kept as `mailto:` so it opens the visitor's default mail app with the recipient filled — don't force Gmail web); GitHub is `https://github.com/adttmn`. The four project screenshots are real.
+- Contact links are live (`adttmn@gmail.com`, `github.com/adttmn`); no placeholder URLs remain. The earlier services band (`.services-band`) and LinkedIn link were removed at the user's request.
 - Only `app/**` is source; the old Vue files (`src/`, `index.html`, `vite.config.ts`, old tsconfigs) were deleted during migration — don't recreate them. `.next/` is generated build output.
 - Repo-local skills live in `.agents/skills/` (frontend-design, web-design-guidelines, caveman, ponytail, prototype, codebase-design, grill-me, find-skills), pinned by `skills-lock.json`; design/UI skills can be loaded in-session.
 
