@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import ShinyText from "../components/ShinyText/ShinyText";
 import DotGrid from "../components/DotGrid/DotGrid";
 
-const MIN_VISIBLE_MS = 1500;
+const MIN_VISIBLE_MS = 800;
 const EXIT_MS = 400;
 
 export function LoadingScreen() {

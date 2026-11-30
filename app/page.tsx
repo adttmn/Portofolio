@@ -36,6 +36,10 @@ const copy = {
   id: {
     nav: { home: "Beranda", about: "Tentang", projects: "Proyek", contact: "Kontak" },
     langToggle: "EN",
+    skipToContent: "Lewati ke konten",
+    openProject: "Buka proyek",
+    closeProject: "Tutup proyek",
+    viewCode: "Lihat GitHub",
     themeLight: "Ganti ke tema terang",
     themeDark: "Ganti ke tema gelap",
     hello: "Halo, Saya",
@@ -77,6 +81,10 @@ const copy = {
   en: {
     nav: { home: "Home", about: "About", projects: "Projects", contact: "Contact" },
     langToggle: "ID",
+    skipToContent: "Skip to content",
+    openProject: "Open project",
+    closeProject: "Close project",
+    viewCode: "View on GitHub",
     themeLight: "Switch to light theme",
     themeDark: "Switch to dark theme",
     hello: "Hi, I am",
@@ -120,11 +128,12 @@ const copy = {
 const navIds = ["home", "about", "projects", "contact"] as const;
 const FULL_NAME = "Praditya Rizky Permana";
 
+const GITHUB_URL = "https://github.com/adttmn";
 const projects = [
-  { number: "01", image: "/Coffeeshop.webp", stack: ["Laravel", "Vue 3", "MySQL", "Tailwind CSS"] },
-  { number: "02", image: "/Grosir.webp", stack: ["Laravel", "Vue 3", "MySQL"] },
-  { number: "03", image: "/Sparepart.webp", stack: ["Laravel", "Vue 3", "MySQL"] },
-  { number: "04", image: "/Distributor.webp", stack: ["Laravel", "Inertia.js", "Vue 3", "MySQL"] },
+  { number: "01", image: "/Coffeeshop.webp", repo: GITHUB_URL, stack: ["Laravel", "Vue 3", "MySQL", "Tailwind CSS"] },
+  { number: "02", image: "/Grosir.webp", repo: GITHUB_URL, stack: ["Laravel", "Vue 3", "MySQL"] },
+  { number: "03", image: "/Sparepart.webp", repo: GITHUB_URL, stack: ["Laravel", "Vue 3", "MySQL"] },
+  { number: "04", image: "/Distributor.webp", repo: GITHUB_URL, stack: ["Laravel", "Inertia.js", "Vue 3", "MySQL"] },
 ];
 
 export default function Page() {
@@ -374,6 +383,9 @@ export default function Page() {
 
   return (
     <div className="site-shell">
+      <a className="skip-link" href="#home">
+        {t.skipToContent}
+      </a>
       <div className="nav-scrim" aria-hidden="true" />
       <header className="site-header">
         <nav className="nav-pill" aria-label="Primary">
@@ -382,6 +394,7 @@ export default function Page() {
               type="button"
               key={id}
               className={`nav-pill-link${activeSection === id ? " active" : ""}`}
+              aria-current={activeSection === id ? "location" : undefined}
               onClick={() => navigateTo(id)}
             >
               {t.nav[id]}
@@ -555,6 +568,7 @@ export default function Page() {
                     role="button"
                     tabIndex={0}
                     aria-expanded={true}
+                    aria-label={`${t.closeProject} ${t.projects[index].name}`}
                     onClick={() => toggleProject(null)}
                     onKeyDown={(event) => {
                       if (event.key === "Enter" || event.key === " ") {
@@ -605,6 +619,16 @@ export default function Page() {
                         </div>
                         <div className="project-bottom">
                           <small>{t.projects[index].status}</small>
+                          <a
+                            className="project-repo"
+                            href={project.repo}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(event) => event.stopPropagation()}
+                            onKeyDown={(event) => event.stopPropagation()}
+                          >
+                            <Github size={13} aria-hidden="true" /> {t.viewCode}
+                          </a>
                         </div>
                       </div>
                     </div>
@@ -616,6 +640,7 @@ export default function Page() {
                     role="button"
                     tabIndex={0}
                     aria-expanded={false}
+                    aria-label={`${t.openProject} ${t.projects[index].name}`}
                     onClick={() => toggleProject(index)}
                     onKeyDown={(event) => {
                       if (event.key === "Enter" || event.key === " ") {
@@ -651,6 +676,16 @@ export default function Page() {
                       <div className="tag-list">
                         {project.stack.map((tag) => <span key={tag}>{tag}</span>)}
                       </div>
+                      <a
+                        className="project-repo"
+                        href={project.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(event) => event.stopPropagation()}
+                        onKeyDown={(event) => event.stopPropagation()}
+                      >
+                        <Github size={13} aria-hidden="true" /> {t.viewCode}
+                      </a>
                     </div>
                     <div className="project-bottom">
                       <small>{t.projects[index].status}</small>
