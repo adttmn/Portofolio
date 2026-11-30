@@ -96,6 +96,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 ::view-transition-new(root) { z-index: 2; clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%)); will-change: clip-path; animation: theme-reveal 1.1s cubic-bezier(.4,0,.2,1) forwards; }
 .theme-transitioning *, .theme-transitioning *::before, .theme-transitioning *::after { transition: none !important; }
 @keyframes theme-reveal { to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); } }
+html.lang-transitioning::view-transition-old(root) { z-index: 1; animation: lang-fade-out .3s ease both; }
+html.lang-transitioning::view-transition-new(root) { z-index: 2; clip-path: none; will-change: auto; animation: lang-fade-in .3s ease both; }
+@keyframes lang-fade-out { to { opacity: 0; } }
+@keyframes lang-fade-in { from { opacity: 0; } }
 @media (min-width: 768px) { .hero-background { opacity: 1; } }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 45px; min-height: 470px; }
 .hero-copy { max-width: 590px; align-self: start; padding-top: 70px; }

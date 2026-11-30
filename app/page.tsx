@@ -186,6 +186,23 @@ export default function Page() {
     });
   }
 
+  function changeLang(next: Lang) {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (!("startViewTransition" in document) || prefersReducedMotion) {
+      setLang(next);
+      return;
+    }
+    document.documentElement.classList.add("lang-transitioning");
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setLang(next));
+    });
+    transition.finished.finally(() => {
+      document.documentElement.classList.remove("lang-transitioning");
+    });
+  }
+
   function navigateTo(id: string, event?: MouseEvent) {
     event?.preventDefault();
     setMenuOpen(false);
@@ -301,7 +318,7 @@ export default function Page() {
             type="button"
             className="lang-toggle"
             aria-label={lang === "id" ? "Switch to English" : "Ganti ke bahasa Indonesia"}
-            onClick={() => setLang(lang === "id" ? "en" : "id")}
+            onClick={() => changeLang(lang === "id" ? "en" : "id")}
           >
             {t.langToggle}
           </button>
