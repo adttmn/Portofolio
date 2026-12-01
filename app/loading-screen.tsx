@@ -8,10 +8,39 @@ import DotGrid from "../components/DotGrid/DotGrid";
 const MIN_VISIBLE_MS = 800;
 const EXIT_MS = 400;
 
+// Kept separate so its 50ms updates never re-render DotGrid/ShinyText.
+function LoadingProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const startedAt = performance.now();
+    const timer = window.setInterval(() => {
+      const next = Math.min(
+        100,
+        Math.round(((performance.now() - startedAt) / MIN_VISIBLE_MS) * 100),
+      );
+      setProgress(next);
+      if (next >= 100) window.clearInterval(timer);
+    }, 50);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="loading-progress">
+      <span className="loading-percent">{progress}%</span>
+      <span className="loading-bar">
+        <span
+          className="loading-bar-fill"
+          style={{ transform: `scaleX(${progress / 100})` }}
+        />
+      </span>
+    </div>
+  );
+}
+
 export function LoadingScreen() {
   const [visible, setVisible] = useState(true);
   const [exiting, setExiting] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [clientReady, setClientReady] = useState(false);
   const { resolvedTheme } = useTheme();
   const dark = resolvedTheme === "dark";
@@ -24,20 +53,10 @@ export function LoadingScreen() {
     const startedAt = performance.now();
     let exitTimer = 0;
     let hideTimer = 0;
-    let frame = 0;
-
-    const tick = () => {
-      const elapsed = performance.now() - startedAt;
-      setProgress(Math.min(100, Math.round((elapsed / MIN_VISIBLE_MS) * 100)));
-      if (elapsed < MIN_VISIBLE_MS) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
 
     const finish = () => {
-      const elapsed = performance.now() - startedAt;
-      const wait = Math.max(0, MIN_VISIBLE_MS - elapsed);
+      const wait = Math.max(0, MIN_VISIBLE_MS - (performance.now() - startedAt));
       exitTimer = window.setTimeout(() => {
-        setProgress(100);
         setExiting(true);
         hideTimer = window.setTimeout(() => setVisible(false), EXIT_MS);
       }, wait);
@@ -47,7 +66,6 @@ export function LoadingScreen() {
     else window.addEventListener("load", finish, { once: true });
 
     return () => {
-      cancelAnimationFrame(frame);
       window.removeEventListener("load", finish);
       window.clearTimeout(exitTimer);
       window.clearTimeout(hideTimer);
@@ -69,9 +87,10 @@ export function LoadingScreen() {
         activeColor={dark ? "#fafafa" : "#2563eb"}
         glow={0.3}
         opacity={0.7}
-        intro
+        intro={false}
         mouseInteraction={false}
         clickShock={false}
+        dpr={1}
       />
       <div className="loading-inner">
         {clientReady ? (
@@ -81,21 +100,13 @@ export function LoadingScreen() {
             color={dark ? "#fafafa" : "#0f172a"}
             shineColor={dark ? "#93c5fd" : "#2563eb"}
             speed={1.2}
-            trigger="loop"
+            trigger="view"
           />
         ) : (
           <span className="loading-name">Praditya Rizky Permana</span>
         )}
         <span className="loading-role">FullStack Web Developer</span>
-        <div className="loading-progress">
-          <span className="loading-percent">{progress}%</span>
-          <span className="loading-bar">
-            <span
-              className="loading-bar-fill"
-              style={{ transform: `scaleX(${progress / 100})` }}
-            />
-          </span>
-        </div>
+        <LoadingProgress />
       </div>
     </div>
   );
