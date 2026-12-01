@@ -236,8 +236,8 @@ html, body, .site-shell, .nav-pill, .nav-pill-link, .theme-toggle, .mobile-menu,
   .nav-pill-link { padding: 10px 4px; font-size: 10px; }
   .theme-toggle, .lang-toggle { width: 40px; height: 40px; min-height: 40px; }
 }
-html.reveal-ready .reveal, html.reveal-ready .project-card { opacity: 0; transform: translateY(32px); transition: opacity .7s ease-out, transform .35s ease, box-shadow .35s ease; }
-html.reveal-ready .reveal.is-visible, html.reveal-ready .project-card.is-visible { opacity: 1; transform: none; }
+html.reveal-ready .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease-out, transform .35s ease, box-shadow .35s ease; }
+html.reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

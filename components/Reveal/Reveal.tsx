@@ -13,7 +13,7 @@ export default function Reveal() {
     }
 
     const targets = Array.from(
-      document.querySelectorAll<HTMLElement>(".reveal, .project-card"),
+      document.querySelectorAll<HTMLElement>(".reveal"),
     );
     if (!targets.length) return;
 
