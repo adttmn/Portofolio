@@ -120,6 +120,11 @@ html.vt-cards .project-card, html.vt-cards .project-card * { animation: none; }
 html.project-transitioning::view-transition-group(root) { animation: none; }
 html.project-transitioning::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.22,1,.36,1); }
 html.project-transitioning::view-transition-old(*), html.project-transitioning::view-transition-new(*) { mix-blend-mode: normal; }
+/* Keep the fixed nav out of the card morph snapshot */
+html.project-transitioning .site-header { view-transition-name: nav-pill; }
+html.project-transitioning .nav-scrim { view-transition-name: nav-scrim; }
+html.project-transitioning::view-transition-group(nav-pill), html.project-transitioning::view-transition-group(nav-scrim) { animation: none; z-index: 100; }
+html.project-transitioning::view-transition-old(nav-pill), html.project-transitioning::view-transition-new(nav-pill), html.project-transitioning::view-transition-old(nav-scrim), html.project-transitioning::view-transition-new(nav-scrim) { animation: none; mix-blend-mode: normal; }
 @media (min-width: 768px) { .hero-background { opacity: 1; } }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 45px; min-height: 470px; }
 .hero-copy { max-width: 590px; align-self: start; padding-top: 70px; }
