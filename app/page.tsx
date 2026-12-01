@@ -10,6 +10,7 @@ import HeroBackground from "../components/HeroBackground/HeroBackground";
 import LanyardSlot from "../components/LanyardSlot/LanyardSlot";
 import TypewriterName from "../components/TypewriterName/TypewriterName";
 import Projects from "../components/Projects/Projects";
+import Reveal from "../components/Reveal/Reveal";
 import { copy, navIds, FULL_NAME, EMAIL_URL, GITHUB_URL } from "./copy";
 
 function bi(idText: string, enText: string) {
@@ -31,6 +32,7 @@ export default function Page() {
       </a>
       <div className="nav-scrim" aria-hidden="true" />
       <Nav />
+      <Reveal />
 
       <main>
         <section id="home" className="hero-section section-anchor">
