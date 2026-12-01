@@ -108,8 +108,7 @@ export default function Page() {
                   {bi(copy.id.contactKicker, copy.en.contactKicker)}
                 </span>
                 <h2>
-                  {bi(copy.id.contactTitleA, copy.en.contactTitleA)}
-                  <br />
+                  {bi(copy.id.contactTitleA, copy.en.contactTitleA)}{" "}
                   {bi(copy.id.contactTitleB, copy.en.contactTitleB)}
                 </h2>
                 <p>{bi(copy.id.contactBody, copy.en.contactBody)}</p>
