@@ -18,29 +18,24 @@ export default function Reveal() {
     if (!targets.length) return;
 
     // Elements already on screen must not flash invisible when the class lands.
-    const pending: HTMLElement[] = [];
     for (const element of targets) {
       if (element.getBoundingClientRect().top < window.innerHeight * 0.92) {
         element.classList.add("is-visible");
-      } else {
-        pending.push(element);
       }
     }
 
     root.classList.add("reveal-ready");
-    if (!pending.length) return;
 
+    // Stay observed so the reveal replays every time the section re-enters.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
         }
       },
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
-    pending.forEach((element) => observer.observe(element));
+    targets.forEach((element) => observer.observe(element));
 
     return () => {
       observer.disconnect();
