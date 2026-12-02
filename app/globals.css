@@ -251,6 +251,18 @@ html.reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
 html.reveal-ready .about-photo-panel { transition-delay: 0ms; }
 html.reveal-ready .about-content { transition-delay: 70ms; }
 html.reveal-ready .about-detail { transition-delay: 140ms; }
+/* Project screenshot lightbox */
+.project-preview-trigger { position: absolute; inset: 0; z-index: 3; display: flex; align-items: flex-start; justify-content: flex-end; gap: 6px; padding: 10px; border: 0; background: transparent; color: #ffffff; cursor: zoom-in; }
+.project-preview-trigger svg { opacity: .85; filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
+.project-preview-label { padding: 5px 8px; border-radius: 7px; background: rgba(10,10,10,.7); font-size: 10px; font-weight: 700; opacity: 0; transform: translateY(-4px); transition: opacity .2s ease, transform .2s ease; }
+.project-preview-trigger:hover .project-preview-label, .project-preview-trigger:focus-visible .project-preview-label { opacity: 1; transform: none; }
+.project-lightbox { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px; background: rgba(5,5,5,.93); animation: lightbox-in .2s ease both; }
+@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+.project-lightbox-body { width: min(1200px, 100%); }
+.project-lightbox-image { display: block; width: 100%; height: auto; border-radius: 12px; }
+.project-lightbox-caption { margin: 14px 0 0; color: var(--on-dark); font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+.project-lightbox-close { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: rgba(255,255,255,.08); color: var(--on-dark); cursor: pointer; transition: background .2s ease; }
+.project-lightbox-close:hover { background: rgba(255,255,255,.18); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

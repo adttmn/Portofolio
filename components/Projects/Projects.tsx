@@ -9,6 +9,8 @@ import {
   Github,
   ChevronDown,
   ChevronUp,
+  Eye,
+  X,
 } from "lucide-react";
 import SpotlightCard from "../SpotlightCard/SpotlightCard";
 import GlareHover from "../GlareHover/GlareHover";
@@ -17,8 +19,10 @@ import { copy, projects } from "../../app/copy";
 export default function Projects() {
   const [mounted, setMounted] = useState(false);
   const [expandedProject, setExpandedProject] = useState<number | null>(null);
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   const [projectVtActive, setProjectVtActive] = useState(false);
   const vtIdRef = useRef(0);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const { resolvedTheme } = useTheme();
   const isDark = mounted && resolvedTheme === "dark";
 
@@ -28,6 +32,21 @@ export default function Projects() {
       document.documentElement.classList.add("vt-cards");
     }
   }, []);
+
+  useEffect(() => {
+    if (previewIndex === null) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPreviewIndex(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [previewIndex]);
 
   function toggleProject(index: number | null) {
     const next = expandedProject === index ? null : index;
@@ -124,6 +143,21 @@ export default function Projects() {
                         fill
                         sizes="(max-width: 900px) 100vw, 55vw"
                       />
+                      <button
+                        type="button"
+                        className="project-preview-trigger"
+                        aria-label={`${idMeta.name} — ${copy.id.viewPreview} / ${enMeta.name} — ${copy.en.viewPreview}`}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setPreviewIndex(index);
+                        }}
+                        onKeyDown={(event) => event.stopPropagation()}
+                      >
+                        <Eye size={16} aria-hidden="true" />
+                        <span className="project-preview-label">
+                          {bilingual(copy.id.viewPreview, copy.en.viewPreview)}
+                        </span>
+                      </button>
                     </GlareHover>
                     <div className="project-info">
                       <div className="project-topline">
@@ -183,6 +217,21 @@ export default function Projects() {
                     fill
                     sizes="160px"
                   />
+                  <button
+                    type="button"
+                    className="project-preview-trigger"
+                    aria-label={`${idMeta.name} — ${copy.id.viewPreview} / ${enMeta.name} — ${copy.en.viewPreview}`}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setPreviewIndex(index);
+                    }}
+                    onKeyDown={(event) => event.stopPropagation()}
+                  >
+                    <Eye size={15} aria-hidden="true" />
+                    <span className="project-preview-label">
+                      {bilingual(copy.id.viewPreview, copy.en.viewPreview)}
+                    </span>
+                  </button>
                 </div>
                 <div className="compact-info">
                   <div className="project-topline">
@@ -222,6 +271,48 @@ export default function Projects() {
           })}
         </div>
       </div>
+
+      {previewIndex !== null && (() => {
+        const project = projects[previewIndex];
+        const idMeta = copy.id.projectsMeta[previewIndex];
+        const enMeta = copy.en.projectsMeta[previewIndex];
+        return (
+          <div
+            className="project-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${idMeta.name} / ${enMeta.name}`}
+            onClick={() => setPreviewIndex(null)}
+          >
+            <button
+              ref={closeRef}
+              type="button"
+              className="project-lightbox-close"
+              aria-label={`${copy.id.closePreview} / ${copy.en.closePreview}`}
+              onClick={() => setPreviewIndex(null)}
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+            <div
+              className="project-lightbox-body"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <Image
+                src={project.image}
+                alt={`${idMeta.name} / ${enMeta.name}`}
+                width={1600}
+                height={900}
+                className="project-lightbox-image"
+                sizes="100vw"
+                priority
+              />
+              <p className="project-lightbox-caption">
+                {bilingual(idMeta.name, enMeta.name)}
+              </p>
+            </div>
+          </div>
+        );
+      })()}
     </section>
   );
 }
