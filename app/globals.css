@@ -264,7 +264,10 @@ html.reveal-ready .about-detail { transition-delay: 140ms; }
 .project-lightbox-prev { left: 12px; }
 .project-lightbox-next { right: 12px; }
 .project-lightbox-count { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); padding: 5px 10px; border-radius: 99px; background: rgba(10,10,10,.65); color: var(--on-dark); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.project-lightbox-image { display: block; width: 100%; height: auto; border-radius: 12px; }
+.project-lightbox-image { display: block; width: 100%; height: auto; border-radius: 12px; animation: lightbox-slide-right .32s cubic-bezier(.22,1,.36,1) both; }
+.project-lightbox-image.from-left { animation-name: lightbox-slide-left; }
+@keyframes lightbox-slide-right { from { opacity: 0; transform: translateX(28px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes lightbox-slide-left { from { opacity: 0; transform: translateX(-28px) scale(.985); } to { opacity: 1; transform: none; } }
 .project-lightbox-caption { margin: 14px 0 0; color: var(--on-dark); font-size: 12px; font-weight: 600; letter-spacing: .01em; }
 .project-lightbox-close { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: rgba(255,255,255,.08); color: var(--on-dark); cursor: pointer; transition: background .2s ease; }
 .project-lightbox-close:hover { background: rgba(255,255,255,.18); }

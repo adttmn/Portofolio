@@ -23,6 +23,7 @@ export default function Projects() {
   const [expandedProject, setExpandedProject] = useState<number | null>(null);
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   const [previewPhoto, setPreviewPhoto] = useState(0);
+  const [slideDir, setSlideDir] = useState<1 | -1>(1);
   const [projectVtActive, setProjectVtActive] = useState(false);
   const vtIdRef = useRef(0);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -44,8 +45,14 @@ export default function Projects() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setPreviewIndex(null);
       const count = projects[previewIndex]?.images.length ?? 1;
-      if (event.key === "ArrowLeft") setPreviewPhoto((i) => (i - 1 + count) % count);
-      if (event.key === "ArrowRight") setPreviewPhoto((i) => (i + 1) % count);
+      if (event.key === "ArrowLeft") {
+        setSlideDir(-1);
+        setPreviewPhoto((i) => (i - 1 + count) % count);
+      }
+      if (event.key === "ArrowRight") {
+        setSlideDir(1);
+        setPreviewPhoto((i) => (i + 1) % count);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -156,6 +163,7 @@ export default function Projects() {
                         onClick={(event) => {
                           event.stopPropagation();
                           setPreviewPhoto(0);
+                          setSlideDir(1);
                           setPreviewIndex(index);
                         }}
                         onKeyDown={(event) => event.stopPropagation()}
@@ -231,6 +239,7 @@ export default function Projects() {
                     onClick={(event) => {
                       event.stopPropagation();
                       setPreviewPhoto(0);
+                          setSlideDir(1);
                       setPreviewIndex(index);
                     }}
                     onKeyDown={(event) => event.stopPropagation()}
@@ -306,11 +315,12 @@ export default function Projects() {
               onClick={(event) => event.stopPropagation()}
             >
               <Image
+                key={`${previewIndex}-${previewPhoto}`}
                 src={project.images[previewPhoto]}
                 alt={`${idMeta.name} / ${enMeta.name} — ${previewPhoto + 1}/${project.images.length}`}
                 width={1600}
                 height={900}
-                className="project-lightbox-image"
+                className={`project-lightbox-image ${slideDir > 0 ? "from-right" : "from-left"}`}
                 sizes="100vw"
                 priority
               />
@@ -320,7 +330,10 @@ export default function Projects() {
                     type="button"
                     className="project-lightbox-nav project-lightbox-prev"
                     aria-label={`${copy.id.prevImage} / ${copy.en.prevImage}`}
-                    onClick={() => setPreviewPhoto((i) => (i - 1 + project.images.length) % project.images.length)}
+                    onClick={() => {
+                      setSlideDir(-1);
+                      setPreviewPhoto((i) => (i - 1 + project.images.length) % project.images.length);
+                    }}
                   >
                     <ChevronLeft size={22} aria-hidden="true" />
                   </button>
@@ -328,7 +341,10 @@ export default function Projects() {
                     type="button"
                     className="project-lightbox-nav project-lightbox-next"
                     aria-label={`${copy.id.nextImage} / ${copy.en.nextImage}`}
-                    onClick={() => setPreviewPhoto((i) => (i + 1) % project.images.length)}
+                    onClick={() => {
+                      setSlideDir(1);
+                      setPreviewPhoto((i) => (i + 1) % project.images.length);
+                    }}
                   >
                     <ChevronRight size={22} aria-hidden="true" />
                   </button>

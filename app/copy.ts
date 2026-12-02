@@ -37,7 +37,7 @@ export const copy = {
     aboutInvite: "Tertarik berdiskusi soal sistem atau kolaborasi proyek?",
     contactMe: "Hubungi saya",
     projectsKicker: "Karya pilihan",
-    projectsTitleA: "Project yang dibangun",
+    projectsTitleA: "Proyek yang dibangun",
     projectsTitleB: "untuk operasional harian.",
     projectsAside: "POS coffee shop, inventory grosir dan sparepart, serta ERP distributor — semuanya sistem yang benar-benar berjalan.",
     contactKicker: "Hubungi saya",
