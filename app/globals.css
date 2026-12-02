@@ -258,7 +258,12 @@ html.reveal-ready .about-detail { transition-delay: 140ms; }
 .project-preview-trigger:hover .project-preview-label, .project-preview-trigger:focus-visible .project-preview-label { opacity: 1; transform: none; }
 .project-lightbox { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px; background: rgba(5,5,5,.93); animation: lightbox-in .2s ease both; }
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
-.project-lightbox-body { width: min(1200px, 100%); }
+.project-lightbox-body { position: relative; width: min(1200px, 100%); }
+.project-lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: rgba(10,10,10,.6); color: var(--on-dark); cursor: pointer; transition: background .2s ease; }
+.project-lightbox-nav:hover { background: rgba(255,255,255,.18); }
+.project-lightbox-prev { left: 12px; }
+.project-lightbox-next { right: 12px; }
+.project-lightbox-count { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); padding: 5px 10px; border-radius: 99px; background: rgba(10,10,10,.65); color: var(--on-dark); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .project-lightbox-image { display: block; width: 100%; height: auto; border-radius: 12px; }
 .project-lightbox-caption { margin: 14px 0 0; color: var(--on-dark); font-size: 12px; font-weight: 600; letter-spacing: .01em; }
 .project-lightbox-close { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: rgba(255,255,255,.08); color: var(--on-dark); cursor: pointer; transition: background .2s ease; }

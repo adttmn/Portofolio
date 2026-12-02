@@ -9,6 +9,8 @@ import {
   Github,
   ChevronDown,
   ChevronUp,
+  ChevronLeft,
+  ChevronRight,
   Eye,
   X,
 } from "lucide-react";
@@ -20,6 +22,7 @@ export default function Projects() {
   const [mounted, setMounted] = useState(false);
   const [expandedProject, setExpandedProject] = useState<number | null>(null);
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const [previewPhoto, setPreviewPhoto] = useState(0);
   const [projectVtActive, setProjectVtActive] = useState(false);
   const vtIdRef = useRef(0);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -40,6 +43,9 @@ export default function Projects() {
     closeRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setPreviewIndex(null);
+      const count = projects[previewIndex]?.images.length ?? 1;
+      if (event.key === "ArrowLeft") setPreviewPhoto((i) => (i - 1 + count) % count);
+      if (event.key === "ArrowRight") setPreviewPhoto((i) => (i + 1) % count);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -149,6 +155,7 @@ export default function Projects() {
                         aria-label={`${idMeta.name} — ${copy.id.viewPreview} / ${enMeta.name} — ${copy.en.viewPreview}`}
                         onClick={(event) => {
                           event.stopPropagation();
+                          setPreviewPhoto(0);
                           setPreviewIndex(index);
                         }}
                         onKeyDown={(event) => event.stopPropagation()}
@@ -223,6 +230,7 @@ export default function Projects() {
                     aria-label={`${idMeta.name} — ${copy.id.viewPreview} / ${enMeta.name} — ${copy.en.viewPreview}`}
                     onClick={(event) => {
                       event.stopPropagation();
+                      setPreviewPhoto(0);
                       setPreviewIndex(index);
                     }}
                     onKeyDown={(event) => event.stopPropagation()}
@@ -298,14 +306,37 @@ export default function Projects() {
               onClick={(event) => event.stopPropagation()}
             >
               <Image
-                src={project.image}
-                alt={`${idMeta.name} / ${enMeta.name}`}
+                src={project.images[previewPhoto]}
+                alt={`${idMeta.name} / ${enMeta.name} — ${previewPhoto + 1}/${project.images.length}`}
                 width={1600}
                 height={900}
                 className="project-lightbox-image"
                 sizes="100vw"
                 priority
               />
+              {project.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="project-lightbox-nav project-lightbox-prev"
+                    aria-label={`${copy.id.prevImage} / ${copy.en.prevImage}`}
+                    onClick={() => setPreviewPhoto((i) => (i - 1 + project.images.length) % project.images.length)}
+                  >
+                    <ChevronLeft size={22} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="project-lightbox-nav project-lightbox-next"
+                    aria-label={`${copy.id.nextImage} / ${copy.en.nextImage}`}
+                    onClick={() => setPreviewPhoto((i) => (i + 1) % project.images.length)}
+                  >
+                    <ChevronRight size={22} aria-hidden="true" />
+                  </button>
+                  <span className="project-lightbox-count">
+                    {previewPhoto + 1} / {project.images.length}
+                  </span>
+                </>
+              )}
               <p className="project-lightbox-caption">
                 {bilingual(idMeta.name, enMeta.name)}
               </p>

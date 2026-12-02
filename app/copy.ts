@@ -6,10 +6,10 @@ export const GITHUB_URL = "https://github.com/adttmn";
 export const EMAIL_URL = "mailto:adttmn@gmail.com";
 
 export const projects = [
-  { number: "01", image: "/Coffeeshop.webp", repo: GITHUB_URL, stack: ["Laravel", "Vue 3", "MySQL", "Tailwind CSS"] },
-  { number: "02", image: "/Grosir.webp", repo: GITHUB_URL, stack: ["Laravel", "Vue 3", "MySQL"] },
-  { number: "03", image: "/Sparepart.webp", repo: GITHUB_URL, stack: ["Laravel", "Vue 3", "MySQL"] },
-  { number: "04", image: "/Distributor.webp", repo: GITHUB_URL, stack: ["Laravel", "Inertia.js", "Vue 3", "MySQL"] },
+  { number: "01", image: "/Coffeeshop.webp", images: ["/Coffeeshop.webp", "/Coffeeshop-2.webp"], repo: GITHUB_URL, stack: ["Laravel", "Vue 3", "MySQL", "Tailwind CSS"] },
+  { number: "02", image: "/Grosir.webp", images: ["/Grosir.webp", "/Grosir-2.webp"], repo: GITHUB_URL, stack: ["Laravel", "Vue 3", "MySQL"] },
+  { number: "03", image: "/Sparepart.webp", images: ["/Sparepart.webp", "/Sparepart-2.webp"], repo: GITHUB_URL, stack: ["Laravel", "Vue 3", "MySQL"] },
+  { number: "04", image: "/Distributor.webp", images: ["/Distributor.webp", "/Distributor-2.webp"], repo: GITHUB_URL, stack: ["Laravel", "Inertia.js", "Vue 3", "MySQL"] },
 ];
 
 export const copy = {
@@ -20,6 +20,8 @@ export const copy = {
     viewCode: "Lihat GitHub",
     viewPreview: "Lihat preview",
     closePreview: "Tutup preview",
+    prevImage: "Foto sebelumnya",
+    nextImage: "Foto berikutnya",
     themeLight: "Ganti ke tema terang",
     themeDark: "Ganti ke tema gelap",
     hello: "Halo, Saya",
@@ -63,6 +65,8 @@ export const copy = {
     viewCode: "View on GitHub",
     viewPreview: "View preview",
     closePreview: "Close preview",
+    prevImage: "Previous image",
+    nextImage: "Next image",
     themeLight: "Switch to light theme",
     themeDark: "Switch to dark theme",
     hello: "Hi, I am",
