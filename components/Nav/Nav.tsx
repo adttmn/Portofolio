@@ -3,14 +3,13 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
-import { Menu, X, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { copy, navIds, type Lang } from "../../app/copy";
 import { isLanyardMoving } from "../../lib/lanyard-motion";
 
 export default function Nav() {
   const [mounted, setMounted] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
-  const [menuOpen, setMenuOpen] = useState(false);
   const [lang, setLang] = useState<Lang>("id");
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = mounted && resolvedTheme === "dark";
@@ -42,7 +41,6 @@ export default function Nav() {
 
   function navigateTo(id: string, event?: MouseEvent) {
     event?.preventDefault();
-    setMenuOpen(false);
     const target = document.getElementById(id);
     if (!target) return;
     target.scrollIntoView({
@@ -144,27 +142,13 @@ export default function Nav() {
           aria-label={isDark ? t.themeLight : t.themeDark}
           onClick={toggleTheme}
         >
-          {mounted && isDark ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
-        <button
-          type="button"
-          className={`mobile-menu${menuOpen ? " open" : ""}`}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          {mounted && isDark ? (
+            <Sun size={18} aria-hidden="true" />
+          ) : (
+            <Moon size={18} aria-hidden="true" />
+          )}
         </button>
       </nav>
-      {menuOpen && (
-        <div className="mobile-nav">
-          {navIds.map((id) => (
-            <button type="button" key={id} onClick={() => navigateTo(id)}>
-              <span className="lang-id">{copy.id.nav[id]}</span>
-              <span className="lang-en">{copy.en.nav[id]}</span>
-            </button>
-          ))}
-        </div>
-      )}
     </header>
   );
 }

@@ -105,7 +105,7 @@ export function LoadingScreen() {
         ) : (
           <span className="loading-name">Praditya Rizky Permana</span>
         )}
-        <span className="loading-role">FullStack Web Developer</span>
+        <span className="loading-role">Full-Stack Web Developer</span>
         <LoadingProgress />
       </div>
     </div>

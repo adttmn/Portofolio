@@ -45,17 +45,18 @@ export default function Page() {
                 </span>
                 <TypewriterName name={FULL_NAME} />
               </h1>
-              <p className="hero-subhead">FullStack Web Developer</p>
+              <p className="hero-subhead">Full-Stack Web Developer</p>
               <p className="hero-description">
                 {bi(copy.id.heroDescription, copy.en.heroDescription)}
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">
                   {bi(copy.id.seeProjects, copy.en.seeProjects)}{" "}
-                  <ArrowUpRight size={17} />
+                  <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
                 <a className="button button-secondary" href={EMAIL_URL}>
-                  {bi(copy.id.emailMe, copy.en.emailMe)} <Mail size={16} />
+                  {bi(copy.id.emailMe, copy.en.emailMe)}{" "}
+                  <Mail size={16} aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -115,20 +116,20 @@ export default function Page() {
               </div>
               <div className="contact-links">
                 <a className="contact-link" href={EMAIL_URL}>
-                  <span className="contact-link-icon"><Mail size={20} /></span>
+                  <span className="contact-link-icon"><Mail size={20} aria-hidden="true" /></span>
                   <span className="contact-link-text">
                     <b>Email</b>
                     <small>{bi(copy.id.emailDesc, copy.en.emailDesc)}</small>
                   </span>
-                  <ArrowUpRight size={17} />
+                  <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
                 <a className="contact-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
-                  <span className="contact-link-icon"><Github size={20} /></span>
+                  <span className="contact-link-icon"><Github size={20} aria-hidden="true" /></span>
                   <span className="contact-link-text">
                     <b>GitHub</b>
                     <small>{bi(copy.id.githubDesc, copy.en.githubDesc)}</small>
                   </span>
-                  <ArrowUpRight size={17} />
+                  <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -162,7 +163,7 @@ export default function Page() {
             </p>
             <span>© {year} {bi(copy.id.footerRights, copy.en.footerRights)}</span>
             <a className="footer-top-button" href="#home">
-              <ArrowUp size={14} /> {bi(copy.id.backToTop, copy.en.backToTop)}
+              <ArrowUp size={14} aria-hidden="true" /> {bi(copy.id.backToTop, copy.en.backToTop)}
             </a>
           </div>
         </div>

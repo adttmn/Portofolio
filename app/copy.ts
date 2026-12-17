@@ -66,7 +66,7 @@ export const copy = {
     seeProjects: "Lihat proyek saya",
     emailMe: "Email saya",
     lanyardAlt:
-      "Kartu identitas Praditya Rizky Permana, FullStack Web Developer.",
+      "Kartu identitas Praditya Rizky Permana, Full-Stack Web Developer.",
     lanyardHint: "Tarik atau klik kartunya",
     aboutKicker: "Tentang Saya",
     aboutLead:
@@ -148,7 +148,7 @@ export const copy = {
       "I am an undergraduate Software Engineering student at Universitas Bina Sarana Informatika. My main focus is architecting databases and building end-to-end web applications to support real-world business operations.",
     seeProjects: "See my projects",
     emailMe: "Email me",
-    lanyardAlt: "Praditya Rizky Permana's ID card, FullStack Web Developer.",
+    lanyardAlt: "Praditya Rizky Permana's ID card, Full-Stack Web Developer.",
     lanyardHint: "Drag or click the card",
     aboutKicker: "About Me",
     aboutLead:

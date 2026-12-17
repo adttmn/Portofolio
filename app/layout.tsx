@@ -6,14 +6,14 @@ import "./globals.css";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://adttmn.pages.dev";
 const title = "Praditya Rizky Permana — Full-Stack Web Developer";
 const description =
-  "Portofolio Praditya Rizky Permana, FullStack Web Developer. Membangun sistem operasional end-to-end: POS coffee shop, inventory grosir dan sparepart, serta ERP distributor dengan Laravel, Vue, dan MySQL.";
+  "Portofolio Praditya Rizky Permana, Full-Stack Web Developer. Membangun sistem operasional end-to-end: POS coffee shop, inventory grosir dan sparepart, serta ERP distributor dengan Laravel, Vue, dan MySQL.";
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Praditya Rizky Permana",
   url: siteUrl,
-  jobTitle: "FullStack Web Developer",
+  jobTitle: "Full-Stack Web Developer",
   description,
   email: "mailto:adttmn@gmail.com",
   sameAs: ["https://github.com/adttmn"],
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         url: "/og-image.webp",
         width: 1200,
         height: 630,
-        alt: "Praditya Rizky Permana — FullStack Web Developer",
+        alt: "Praditya Rizky Permana — Full-Stack Web Developer",
       },
     ],
   },
@@ -67,7 +67,7 @@ export default function RootLayout({
         <meta
           name="theme-color"
           media="(prefers-color-scheme: light)"
-          content="#ffffff"
+          content="#fafafa"
         />
         <meta
           name="theme-color"
