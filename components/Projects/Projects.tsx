@@ -121,6 +121,9 @@ export default function Projects() {
     </>
   );
 
+  const totalCount = String(projects.length).padStart(2, "0");
+  const videoCount = projects.filter((project) => project.video).length;
+
   return (
     <section id="projects" className="section projects-section section-anchor">
       <div className="container">
@@ -135,9 +138,21 @@ export default function Projects() {
               {bilingual(copy.id.projectsTitleB, copy.en.projectsTitleB)}
             </h2>
           </div>
-          <p className="section-aside">
-            {bilingual(copy.id.projectsAside, copy.en.projectsAside)}
-          </p>
+          <div className="projects-meta-summary">
+            <span className="projects-meta-item">
+              <strong>{totalCount}</strong>{" "}
+              {bilingual(copy.id.projectsUnit, copy.en.projectsUnit)}
+            </span>
+            {videoCount > 0 && (
+              <>
+                <span className="projects-meta-sep" aria-hidden="true">·</span>
+                <span className="projects-meta-item">
+                  <strong>{videoCount}</strong>{" "}
+                  {bilingual(copy.id.videoDemosUnit, copy.en.videoDemosUnit)}
+                </span>
+              </>
+            )}
+          </div>
         </div>
         <div className="project-grid featured-layout">
           {projects.map((project, index) => {
@@ -298,7 +313,7 @@ export default function Projects() {
                     src={project.image}
                     alt={`${idMeta.name} / ${enMeta.name}`}
                     fill
-                    sizes="160px"
+                    sizes="(max-width: 900px) 110px, 248px"
                   />
                   <button
                     type="button"
@@ -319,7 +334,7 @@ export default function Projects() {
                     {project.video ? (
                       <>
                         <span className="project-video-badge" aria-hidden="true">
-                          <Play size={14} fill="currentColor" />
+                          <Play size={15} fill="currentColor" />
                         </span>
                         <span className="project-preview-label">
                           {bilingual(copy.id.watchDemo, copy.en.watchDemo)}
@@ -337,13 +352,18 @@ export default function Projects() {
                 </div>
                 <div className="compact-info">
                   <div className="project-topline">
-                    <span className="project-category">
-                      {bilingual(idMeta.category, enMeta.category)}
+                    <span className="project-topleft">
+                      <span className="project-category">
+                        {bilingual(idMeta.category, enMeta.category)}
+                      </span>
+                      {project.video && (
+                        <span className="project-demo-pill">
+                          <Play size={9} fill="currentColor" aria-hidden="true" />
+                          Video Demo
+                        </span>
+                      )}
                     </span>
                     <span className="project-topright">
-                      <small className="compact-status">
-                        {bilingual(idMeta.status, enMeta.status)}
-                      </small>
                       <span className="project-number">{project.number}</span>
                       <ChevronDown size={15} className="project-chevron" aria-hidden="true" />
                     </span>
@@ -353,20 +373,36 @@ export default function Projects() {
                   <div className="tag-list">
                     {project.stack.map((tag) => <span key={tag}>{tag}</span>)}
                   </div>
-                  <a
-                    className="project-repo"
-                    href={project.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(event) => event.stopPropagation()}
-                    onKeyDown={(event) => event.stopPropagation()}
-                  >
-                    <Github size={13} aria-hidden="true" />{" "}
-                    {bilingual(copy.id.viewCode, copy.en.viewCode)}
-                  </a>
-                </div>
-                <div className="project-bottom">
-                  <small>{bilingual(idMeta.status, enMeta.status)}</small>
+                  <div className="project-bottom">
+                    <small>{bilingual(idMeta.status, enMeta.status)}</small>
+                    <div className="project-actions">
+                      {project.video && (
+                        <button
+                          type="button"
+                          className="project-demo-action"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            toggleProject(index);
+                          }}
+                          onKeyDown={(event) => event.stopPropagation()}
+                        >
+                          <Play size={11} fill="currentColor" aria-hidden="true" />
+                          {bilingual(copy.id.watchDemo, copy.en.watchDemo)}
+                        </button>
+                      )}
+                      <a
+                        className="project-repo"
+                        href={project.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(event) => event.stopPropagation()}
+                        onKeyDown={(event) => event.stopPropagation()}
+                      >
+                        <Github size={13} aria-hidden="true" />{" "}
+                        {bilingual(copy.id.viewCode, copy.en.viewCode)}
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </article>
             );

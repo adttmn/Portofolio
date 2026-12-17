@@ -81,8 +81,8 @@ export const copy = {
     projectsKicker: "Karya pilihan",
     projectsTitleA: "Proyek yang dibangun",
     projectsTitleB: "untuk operasional harian.",
-    projectsAside:
-      "POS coffee shop, inventory grosir dan sparepart, serta ERP distributor — semuanya sistem yang benar-benar berjalan.",
+    projectsUnit: "Proyek",
+    videoDemosUnit: "Video Demo",
     contactKicker: "Hubungi saya",
     contactTitleA: "Ubah alur kerja yang rumit",
     contactTitleB: "jadi sistem yang terstruktur.",
@@ -164,8 +164,8 @@ export const copy = {
     projectsKicker: "Selected work",
     projectsTitleA: "Projects built",
     projectsTitleB: "for daily operations.",
-    projectsAside:
-      "A coffee shop POS, wholesale and sparepart inventory, and a distributor ERP — all working systems.",
+    projectsUnit: "Projects",
+    videoDemosUnit: "Video Demos",
     contactKicker: "Get in touch",
     contactTitleA: "Turn messy workflows into",
     contactTitleB: "structured systems.",
