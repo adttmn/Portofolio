@@ -5,7 +5,16 @@ export const FULL_NAME = "Praditya Rizky Permana";
 export const GITHUB_URL = "https://github.com/adttmn";
 export const EMAIL_URL = "mailto:adttmn@gmail.com";
 
-export const projects = [
+export type ProjectItem = {
+  number: string;
+  image: string;
+  images: string[];
+  video?: string;
+  repo: string;
+  stack: string[];
+};
+
+export const projects: ProjectItem[] = [
   {
     number: "01",
     image: "/Coffeeshop.webp",
@@ -15,8 +24,9 @@ export const projects = [
   },
   {
     number: "02",
-    image: "/Grosir.webp",
-    images: ["/Grosir.webp", "/Grosir-2.webp"],
+    image: "/Grosir-demo-poster.webp",
+    images: [],
+    video: "/demo-toko-grosir-berkah-jaya-v4.mp4",
     repo: GITHUB_URL,
     stack: ["Laravel", "Vue 3", "MySQL"],
   },
@@ -43,6 +53,8 @@ export const copy = {
     closeProject: "Tutup proyek",
     viewCode: "Lihat GitHub",
     viewPreview: "Lihat preview",
+    watchDemo: "Tonton demo",
+    fullPreview: "Layar penuh",
     closePreview: "Tutup preview",
     prevImage: "Foto sebelumnya",
     nextImage: "Foto berikutnya",
@@ -124,6 +136,8 @@ export const copy = {
     closeProject: "Close project",
     viewCode: "View on GitHub",
     viewPreview: "View preview",
+    watchDemo: "Watch demo",
+    fullPreview: "Full preview",
     closePreview: "Close preview",
     prevImage: "Previous image",
     nextImage: "Next image",

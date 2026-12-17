@@ -11,5 +11,8 @@
 /*.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/*.mp4
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /icon.svg
   Cache-Control: public, max-age=86400
