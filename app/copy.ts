@@ -17,8 +17,9 @@ export type ProjectItem = {
 export const projects: ProjectItem[] = [
   {
     number: "01",
-    image: "/Coffeeshop.webp",
-    images: ["/Coffeeshop.webp", "/Coffeeshop-2.webp"],
+    image: "/Coffeeshop-demo-poster.webp",
+    images: [],
+    video: "/karsa-coffee-demo-v7.mp4",
     repo: GITHUB_URL,
     stack: ["Laravel", "Vue 3", "MySQL", "Tailwind CSS"],
   },

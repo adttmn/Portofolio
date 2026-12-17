@@ -65,6 +65,7 @@ export default function Projects() {
 
   useEffect(() => {
     if (previewIndex === null) return;
+    featuredVideoRef.current?.pause();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
